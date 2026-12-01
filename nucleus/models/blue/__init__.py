@@ -37,6 +37,7 @@ from nucleus.models.blue.extraction import BlueExtractedField, BlueExtraction
 from nucleus.models.blue.review import BlueQuarterReview
 from nucleus.models.blue.outreach import BlueApproval, BlueClientEmail
 from nucleus.models.blue.audit import BlueEvent, BlueRmIdentity
+from nucleus.models.blue.web_session import BlueWebSession
 from nucleus.models.blue.capital_gains import BlueCgCorrection, BlueCgStatement, BlueCgTransaction
 from nucleus.models.blue.mail_queue import (
     BlueGraphSubscription,
@@ -79,6 +80,7 @@ __all__ = [
     "BlueIntakeMessage",
     "BlueQuarterReview",
     "BlueRmIdentity",
+    "BlueWebSession",
     "BlueMailboxSyncState",
     "BlueQuarterReview",
     "BlueRmIdentity",

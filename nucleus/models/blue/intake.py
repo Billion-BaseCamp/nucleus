@@ -113,6 +113,8 @@ class BlueIntakeDocument(Base):
     s3_key: Mapped[str] = mapped_column(String(1024), nullable=False)
     page_count: Mapped[Optional[int]] = mapped_column(BigInteger, nullable=True)
     is_encrypted: Mapped[Optional[bool]] = mapped_column(nullable=True)
+    # The candidate that opened this file. Empty when it was not locked. The dashboard shows it.
+    password: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
     doc_type: Mapped[str] = mapped_column(String(32), nullable=False, default="unknown")
 
     client_id: Mapped[Optional[UUID]] = mapped_column(

@@ -33,6 +33,15 @@ class BlueClientEmail(Base):
             name="ck_blue_client_emails_sent_needs_approval",
         ),
         Index("ix_blue_client_emails_client_status", "client_id", "status"),
+        # One unsent computation mail per client per quarter (the subject carries the quarter and FY).
+        # Sent, failed and discarded rows don't count, so a new version can follow a change request.
+        Index(
+            "uq_blue_client_emails_open_computation",
+            "client_id",
+            "subject",
+            unique=True,
+            postgresql_where=text("purpose = 'computation' AND status IN ('pending_approval', 'approved')"),
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(SQLUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -54,6 +63,10 @@ class BlueClientEmail(Base):
     cc_addresses: Mapped[list] = mapped_column(JSONB, nullable=False, default=list)
     subject: Mapped[str] = mapped_column(Text, nullable=False)
     body_text: Mapped[str] = mapped_column(Text, nullable=False)
+    # Files sent with the mail: [{"name", "s3_key", "content_type", "size"}]. Empty for text-only mails.
+    attachments: Mapped[list] = mapped_column(
+        JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
+    )
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="draft")
     approval_id: Mapped[Optional[UUID]] = mapped_column(
         SQLUUID(as_uuid=True), ForeignKey("blue_approvals.id", ondelete="SET NULL"), nullable=True

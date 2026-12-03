@@ -28,6 +28,7 @@ class BrokerageAccounts(Base):
     is_exempt: Mapped[bool] = mapped_column(Boolean, nullable=True)
     category: Mapped[str] = mapped_column(String, nullable=True)
     sub_category: Mapped[str] = mapped_column(String, nullable=True)
+    numbers_source: Mapped[Optional[str]] = mapped_column(String(16), nullable=True)
     source_document_id: Mapped[Optional[UUID]] = mapped_column(
         SQLUUID(as_uuid=True),
         ForeignKey("at_cg_documents.id", ondelete="SET NULL"),

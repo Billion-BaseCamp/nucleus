@@ -33,6 +33,7 @@ class TaxProfile(Base):
     employer_contribution_to_nps: Mapped[Dict[str, float]] = mapped_column(JSONB, nullable=True)
 
     tax_regime: Mapped[str] = mapped_column(String, default="NEW", nullable=False, server_default="NEW")
+    field_sources: Mapped[Dict[str, float] | None] = mapped_column(JSONB, nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), onupdate=func.now(), nullable=True)

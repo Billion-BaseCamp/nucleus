@@ -1,3 +1,5 @@
+from typing import Optional
+
 from sqlalchemy import String, DateTime, ForeignKey, UUID as SQLUUID, Float
 from nucleus.db.database import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -23,6 +25,7 @@ class InterestAccounts(Base):
     tds_amount: Mapped[float] = mapped_column(Float, nullable=True, default=0.0)
     # "FD" | "SAVINGS" | "PASS" | "OTHER" | "FOREIGN"
     sub_category: Mapped[str] = mapped_column(String, nullable=False)
+    numbers_source: Mapped[Optional[str]] = mapped_column(String(16), nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), onupdate=func.now(), nullable=True)

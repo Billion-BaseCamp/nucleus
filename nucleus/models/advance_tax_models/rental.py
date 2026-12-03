@@ -39,6 +39,7 @@ class Rental(Base):
     housing_loan_interest: Mapped[float] = mapped_column(Float, nullable=True)
     taxable_rental_income: Mapped[float] = mapped_column(Float, nullable=True)
     tds: Mapped[float] = mapped_column(Float, nullable=True)
+    numbers_source: Mapped[Optional[str]] = mapped_column(String(16), nullable=True)
     region: Mapped[Region] = mapped_column(Enum(Region, native_enum=False), nullable=True)
     acquired_this_year: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     transferred_this_year: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)

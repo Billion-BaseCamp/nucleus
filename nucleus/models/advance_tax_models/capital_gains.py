@@ -1,6 +1,6 @@
 from sqlalchemy import String, DateTime, Float, ForeignKey, UUID as SQLUUID
 from sqlalchemy.dialects.postgresql import JSONB
-from typing import Dict, Any
+from typing import Any, Dict, Optional
 from uuid import UUID, uuid4
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
@@ -49,6 +49,7 @@ class CapitalGains(Base):
     shortTermLossCarryForward: Mapped[float] = mapped_column(Float, nullable=True)
     longTermLossCarryForward: Mapped[float] = mapped_column(Float, nullable=True)
     cryptoCaptialGains: Mapped[float] = mapped_column(Float, nullable=True)
+    field_sources: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSONB, nullable=True)
 
     # Relationships
     quarter: Mapped["Quarter"] = relationship("Quarter", back_populates="capital_gains")

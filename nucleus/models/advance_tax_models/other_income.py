@@ -1,4 +1,7 @@
+from typing import Any, Dict, Optional
+
 from sqlalchemy import Boolean, DateTime, Float, ForeignKey, UUID as SQLUUID, text
+from sqlalchemy.dialects.postgresql import JSONB
 from uuid import UUID, uuid4
 from typing import List
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -47,6 +50,8 @@ class OtherIncome(Base):
         Boolean, default=False, nullable=False, server_default=text("false")
     )
     other_expenses: Mapped[float] = mapped_column(Float, default=0.0, nullable=True)
+    # Field name → manual | json | blue | ais | tds26as | q2 | last_year | enter.
+    field_sources: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSONB, nullable=True)
 
     # Relationships
     quarter: Mapped["Quarter"] = relationship("Quarter", back_populates="other_income")

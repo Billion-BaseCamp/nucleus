@@ -1,4 +1,7 @@
+from typing import Any, Dict, Optional
+
 from sqlalchemy import DateTime, Float, ForeignKey, UUID as SQLUUID
+from sqlalchemy.dialects.postgresql import JSONB
 from uuid import UUID, uuid4
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
@@ -31,6 +34,7 @@ class Deductions(Base):
 
     # Computed total
     total_deductions: Mapped[float] = mapped_column(Float, default=0.0)
+    field_sources: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSONB, nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), onupdate=func.now(), nullable=True)

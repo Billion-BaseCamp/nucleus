@@ -113,6 +113,24 @@ class EmployerSource(str, Enum):
     MANUAL = "MANUAL"
 
 
+class ValueSource(str, Enum):
+    """Where an advance-tax amount came from.
+
+    Empty on a row means it has not been claimed. ``manual`` is a figure typed in
+    computation. ``json`` is the ITR import. The other values are written by the
+    numbers send and are replaced the next time that send runs.
+    """
+
+    MANUAL = "manual"
+    JSON = "json"
+    BLUE = "blue"
+    AIS = "ais"
+    TDS26AS = "tds26as"
+    PREVIOUS_QUARTER = "q2"
+    LAST_YEAR = "last_year"
+    ENTER = "enter"
+
+
 
 
 # ---------------------------------------------------------------------------

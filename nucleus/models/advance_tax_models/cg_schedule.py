@@ -25,6 +25,7 @@ from sqlalchemy import (
     String,
     UUID as SQLUUID,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func, text
 from sqlalchemy.types import Numeric
@@ -77,6 +78,7 @@ class ATCGSchedule(Base):
     total_bf_loss: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False, default=0)
     total_vda_gain: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False, default=0)
     total_capital_gain: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False, default=0)
+    field_sources: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
 
     fno_opted_business_last_year: Mapped[bool] = mapped_column(
         Boolean, nullable=True, server_default=text("false"), default=False
@@ -137,6 +139,7 @@ class ATCGIndiaEQAndDebtMFBroker(Base):
     total_stcg: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False, default=0)
     total_ltcg: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False, default=0)
     pms_expenses: Mapped[Optional[Decimal]] = mapped_column(Numeric(15, 2), nullable=True, default=0)
+    numbers_source: Mapped[Optional[str]] = mapped_column(String(16), nullable=True)
     source_document_id: Mapped[Optional[UUID]] = mapped_column(
         SQLUUID(as_uuid=True),
         nullable=True,
@@ -213,6 +216,7 @@ class ATCGUSBroker(Base):
     total_gain: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False, default=0)
     total_stcg: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False, default=0)
     total_ltcg: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False, default=0)
+    numbers_source: Mapped[Optional[str]] = mapped_column(String(16), nullable=True)
     source_document_id: Mapped[Optional[UUID]] = mapped_column(
         SQLUUID(as_uuid=True),
         nullable=True,

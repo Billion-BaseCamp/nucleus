@@ -56,6 +56,8 @@ class Employer(Base):
     hra:Mapped[Float] = mapped_column(Numeric[Decimal](18,2), default=0,nullable=True)
     other_allowances:Mapped[Float] = mapped_column(Numeric[Decimal](18,2), default=0,nullable=True)
     tds: Mapped[Float] = mapped_column(Numeric[Decimal](18,2), default=0,nullable=True)
+    # manual | json | blue | ais | tds26as | q2 | last_year | enter. Empty is unclaimed.
+    numbers_source: Mapped[Optional[str]] = mapped_column(String(16), nullable=True)
 
     # Relationships (string-based to avoid circular imports)
     quarter: Mapped[Optional["Quarter"]] = relationship("Quarter", back_populates="employers")

@@ -14,11 +14,15 @@ def check_in(column: str, values: tuple[str, ...]) -> str:
 
 BLUE_DOCUMENT_TYPES = (
     "form16",
+    "itcs",
+    "fnf",
+    "payslip",
     "capital_gains_statement",
     "ais",
     "form26as",
     "interest_certificate",
     "rent_receipt",
+    "bank_statement",
     "email_body",
     "other",
     "unknown",

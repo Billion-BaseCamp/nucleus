@@ -6,12 +6,12 @@ parse result (name / amount / tds / type) keyed by that archive.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Optional
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, Numeric, String, UUID as SQLUUID
+from sqlalchemy import Date, DateTime, ForeignKey, Numeric, String, UUID as SQLUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 
@@ -55,6 +55,8 @@ class AdvanceTaxAisEntry(Base):
     name: Mapped[str] = mapped_column(String(512), nullable=False)
     amount: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False, default=0)
     tds: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False, default=0)
+    # Latest Date of Payment/Credit among the bookings summed into this payer.
+    payment_date: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
     # dividend | savings | fd | salary | salary_tds
     type: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
 

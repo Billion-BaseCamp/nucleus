@@ -26,6 +26,9 @@ class OtherIncome(Base):
 
     income_44ad: Mapped[float] = mapped_column(Float, default=0.0)
     income_44ada: Mapped[float] = mapped_column(Float, default=0.0)
+    # Taxable percent of the gross. Null means the statutory rate: 6 for 44AD, 50 for 44ADA.
+    rate_44ad: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    rate_44ada: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     consultancy_income: Mapped[float] = mapped_column(Float, default=0.0)
     consultancy_income_tds: Mapped[float] = mapped_column(Float, default=0.0)
     proceeds_insuarance_endowment: Mapped[float] = mapped_column(Float, default=0.0)

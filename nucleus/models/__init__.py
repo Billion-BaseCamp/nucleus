@@ -141,6 +141,7 @@ from nucleus.models.account_aggregator import (
 # BLUE — advance-tax copilot (at-copilot). Import all so autogenerate registers every table.
 from nucleus.models.blue import (
     BlueApproval,
+    BlueChallan,
     BlueClientEmail,
     BlueEvent,
     BlueExtractedField,

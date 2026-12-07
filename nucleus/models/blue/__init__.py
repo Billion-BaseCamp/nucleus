@@ -33,6 +33,7 @@ from nucleus.models.blue.constants import (
     BLUE_MATCH_STATUSES,
     BLUE_REVIEW_READINESS,
 )
+from nucleus.models.blue.challan import BlueChallan
 from nucleus.models.blue.intake import BlueIntakeDocument, BlueIntakeMessage
 from nucleus.models.blue.extraction import BlueExtractedField, BlueExtraction
 from nucleus.models.blue.review import BlueQuarterReview
@@ -68,6 +69,7 @@ __all__ = [
     "BLUE_MATCH_STATUSES",
     "BLUE_REVIEW_READINESS",
     "BlueApproval",
+    "BlueChallan",
     "BlueCgCorrection",
     "BlueCgStatement",
     "BlueCgTransaction",

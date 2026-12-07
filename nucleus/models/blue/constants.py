@@ -44,6 +44,10 @@ BLUE_APPROVAL_STATUSES = ("pending", "approved", "rejected", "expired")
 # Dashboard Draft email. The API inserts a row; the worker fills result. NULL until the worker finishes.
 BLUE_DRAFT_REQUEST_RESULTS = ("drafted", "refused", "failed")
 
+# One challan per client per quarter. parsed = file read, not yet confirmed. recorded = quarter marked paid.
+BLUE_CHALLAN_SOURCES = ("email", "upload")
+BLUE_CHALLAN_STATUSES = ("parsed", "recorded")
+
 # Capital-gains statements (blue_cg_*). Segments/gain types match tax-engine's ExcelTradeRecord.
 BLUE_CG_STATEMENT_STATUSES = ("read", "verified", "needs_rm", "approved", "pushed", "failed", "superseded")
 BLUE_CG_SEGMENTS = ("Equity", "F&O", "Currency", "Commodity", "Intraday", "MF", "NonEquity", "Buyback")

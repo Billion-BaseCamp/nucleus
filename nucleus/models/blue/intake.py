@@ -91,7 +91,6 @@ class BlueIntakeDocument(Base):
         ),
         Index("ix_blue_intake_documents_client_status", "client_id", "match_status"),
         Index("ix_blue_intake_documents_deleted_at", "deleted_at"),
-        Index("ix_blue_intake_documents_unused_at", "unused_at"),
         CheckConstraint(
             "pipeline_status IS NULL OR " + check_in("pipeline_status", BLUE_DOCUMENT_PIPELINE_STATUSES),
             name="ck_blue_intake_documents_pipeline_status",
@@ -140,14 +139,9 @@ class BlueIntakeDocument(Base):
     )
     # NULL: old poller. The delta pipeline sets received/processing/done/unreadable/failed.
     pipeline_status: Mapped[Optional[str]] = mapped_column(String(16), nullable=True)
-    # Soft-delete: set when the RM moves the file to trash. NULL means the file is not in trash.
+    # Soft-delete: set when the RM moves the file to trash. NULL means the file is active.
     deleted_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
-    # Advisor id that moved the file to trash. Empty when the file is not in trash.
+    # Advisor id that moved the file to trash. Empty when the file is active.
     deleted_by: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
-    # Not In Use: set when the RM shelves the file, or BLUE auto-shelves an unclassified read.
-    # NULL means the file is still on Active (when also not trashed).
-    unused_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
-    # Advisor id that shelved the file, or "blue" when extract left it unclassified.
-    unused_by: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), onupdate=func.now(), nullable=True)

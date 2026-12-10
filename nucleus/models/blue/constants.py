@@ -64,6 +64,7 @@ BLUE_JOB_TYPES = (
     "sync_mailbox",
     "process_email",
     "process_document",
+    "read_cg_trades",
     "finalize_noticed_by",
     "renew_subscription",
     "recreate_subscription",

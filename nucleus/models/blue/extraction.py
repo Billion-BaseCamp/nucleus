@@ -60,9 +60,8 @@ class BlueExtractedField(Base):
     __tablename__ = "blue_extracted_fields"
     __table_args__ = (
         CheckConstraint("confidence >= 0 AND confidence <= 1", name="ck_blue_extracted_fields_confidence"),
-        # One path per extraction — concurrent for_client writes must not double-insert.
+        # One path per extraction (also the lookup index). Concurrent for_client writes must not double-insert.
         UniqueConstraint("extraction_id", "field_path", name="uq_blue_extracted_fields_extraction_field"),
-        Index("ix_blue_extracted_fields_extraction_field", "extraction_id", "field_path"),
     )
 
     id: Mapped[UUID] = mapped_column(SQLUUID(as_uuid=True), primary_key=True, default=uuid4)

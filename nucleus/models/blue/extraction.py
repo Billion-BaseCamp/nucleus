@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import Optional
 from uuid import UUID, uuid4
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Integer, Numeric, String, Text, text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Integer, Numeric, String, Text, UniqueConstraint, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
@@ -60,7 +60,8 @@ class BlueExtractedField(Base):
     __tablename__ = "blue_extracted_fields"
     __table_args__ = (
         CheckConstraint("confidence >= 0 AND confidence <= 1", name="ck_blue_extracted_fields_confidence"),
-        Index("ix_blue_extracted_fields_extraction_field", "extraction_id", "field_path"),
+        # One path per extraction (also the lookup index). Concurrent for_client writes must not double-insert.
+        UniqueConstraint("extraction_id", "field_path", name="uq_blue_extracted_fields_extraction_field"),
     )
 
     id: Mapped[UUID] = mapped_column(SQLUUID(as_uuid=True), primary_key=True, default=uuid4)

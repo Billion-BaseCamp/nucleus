@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 
 from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, UUID as SQLUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy.sql import func
+from sqlalchemy.sql import false, func
 
 from nucleus.db.database import Base
 
@@ -29,6 +29,9 @@ class Quarter(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), onupdate=func.now(), nullable=True)
     is_json_imported: Mapped[bool] = mapped_column(Boolean, default=False, nullable=True)
+    # BLUE Express: the RM skipped Documents, Figures, Flags and Numbers for this quarter and copied the previous
+    # quarter's computation into it. BLUE does not mail or read files for the client this quarter.
+    is_express: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False)
     
     # Relationships
     # 26AS uploads own the link via AdvanceTax26asUpload.quarter_id (unique) —

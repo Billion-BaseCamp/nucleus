@@ -1,6 +1,7 @@
+from typing import Any, Dict, List, Optional
 from sqlalchemy import DateTime, Float, ForeignKey, UUID as SQLUUID
+from sqlalchemy.dialects.postgresql import JSONB
 from uuid import UUID, uuid4
-from typing import List
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 from datetime import datetime
@@ -38,6 +39,9 @@ class InterestDetails(Base):
     foreign_interest_tax_rate: Mapped[float] = mapped_column(Float, default=0.0,server_default="0")
     total_interest: Mapped[float] = mapped_column(Float, default=0.0)
     total_tds: Mapped[float] = mapped_column(Float, default=0.0)
+    # epf_interest / it_refund_interest / other_interest → manual | json | blue | ais | tds26as | q2 | last_year | enter.
+    # EPF and tax-refund interest have no account lines, so the source lives here.
+    field_sources: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSONB, nullable=True)
 
     # Relationships
     quarter: Mapped["Quarter"] = relationship("Quarter", back_populates="interest_details")

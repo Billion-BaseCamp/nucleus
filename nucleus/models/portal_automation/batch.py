@@ -6,6 +6,10 @@ Jobs point back via ``batch_id``.
 Scheduled runs set ``run_type`` and ``status``. Excel/API batches leave both
 null. Only one scheduled batch per workflow may be ``running`` at a time.
 
+``paused_at`` stops the worker from claiming further queued jobs in this
+batch. Jobs already ``running`` finish. Clearing it resumes the queue.
+Excel/API pause uses this column; it does not change ``status``.
+
 A run that never finishes would block every later run of its workflow, so the
 consumer must fail ``running`` batches past a deadline, counted from
 ``started_at`` (cronjob-scheduler: the notice batch finalizer,
@@ -71,6 +75,10 @@ class PortalAutomationBatch(Base):
     # Job counts and the reason a run failed. Never client data.
     summary: Mapped[Optional[dict[str, Any]]] = mapped_column(JSONB, nullable=True)
     error_message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    # Set while an advisor has paused the queue. Null means the worker may claim.
+    paused_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     __table_args__ = (
         Index(

@@ -120,6 +120,7 @@ from nucleus.models.itr_filling.other_sources import (
 from nucleus.models.portal_automation import (
     ClientForeignAssetYear,
     ClientItrJsonYear,
+    ClientJurisdiction,
     ClientNotice,
     EProceedingsWatchlist,
     PortalAutomationBatch,
@@ -529,6 +530,7 @@ __all__ = [
     # Portal automation
     "ClientForeignAssetYear",
     "ClientItrJsonYear",
+    "ClientJurisdiction",
     "ClientNotice",
     "EProceedingsWatchlist",
     "PortalAutomationBatch",

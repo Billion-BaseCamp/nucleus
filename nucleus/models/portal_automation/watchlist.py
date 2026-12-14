@@ -2,10 +2,11 @@
 
 One live list, at most one active row per client:
 
-- A completed e-Proceedings check (any trigger) with a notice needing action
-  adds the client (``action_required``).
-- Only a completed monthly check with nothing pending removes an
-  ``action_required`` row. Weekly and hand-run checks never remove.
+- A completed e-Proceedings check (any trigger) with one or more
+  proceedings on For your Action adds the client (``action_required``).
+  Action required does not decide the list.
+- Only a completed monthly check with zero proceedings on For your Action
+  removes an ``action_required`` row. Weekly and hand-run checks never remove.
 - An advisor or admin can add a client (``manual``) or remove any row.
   ``manual`` rows are never removed by a check.
 

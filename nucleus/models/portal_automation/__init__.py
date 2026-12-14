@@ -1,4 +1,5 @@
 from nucleus.models.portal_automation.batch import PortalAutomationBatch
+from nucleus.models.portal_automation.client_jurisdiction import ClientJurisdiction
 from nucleus.models.portal_automation.foreign_asset_year import ClientForeignAssetYear
 from nucleus.models.portal_automation.itr_json_year import ClientItrJsonYear
 from nucleus.models.portal_automation.client_notice import ClientNotice
@@ -12,6 +13,7 @@ __all__ = [
     "PORTAL_AUTOMATION_ACTIVE_STATUSES",
     "ClientForeignAssetYear",
     "ClientItrJsonYear",
+    "ClientJurisdiction",
     "ClientNotice",
     "EProceedingsWatchlist",
     "PortalAutomationBatch",

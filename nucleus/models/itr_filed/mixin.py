@@ -10,8 +10,7 @@ from datetime import datetime
 from typing import Optional
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, Integer, UUID as SQLUUID, text
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import DateTime, ForeignKey, UUID as SQLUUID
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
 from sqlalchemy.types import Numeric
@@ -21,7 +20,7 @@ PCT = Numeric(7, 4)
 
 
 class FiledFactMixin:
-    """``id``, ``filed_year_summary_id``, ``display_order``, ``extras``, timestamps."""
+    """``id``, ``filed_year_summary_id``, timestamps."""
 
     id: Mapped[UUID] = mapped_column(
         SQLUUID(as_uuid=True), primary_key=True, default=uuid4
@@ -31,10 +30,6 @@ class FiledFactMixin:
         ForeignKey("itr_filed_year_summaries.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
-    )
-    display_order: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
-    extras: Mapped[dict] = mapped_column(
-        JSONB, nullable=False, server_default=text("'{}'::jsonb")
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False

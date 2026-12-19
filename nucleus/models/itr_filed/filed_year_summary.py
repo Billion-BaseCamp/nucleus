@@ -81,6 +81,10 @@ class ITRFiledYearSummary(Base):
     original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
     file_size_bytes: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     content_sha256: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    # portal | upload | … ; json | xml. Ack, filing date, type, e-verify stay
+    # on ``client_itr_json_years``.
+    source: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    file_format: Mapped[Optional[str]] = mapped_column(String(10), nullable=True)
     status: Mapped[str] = mapped_column(
         String(20), nullable=False, default="ready", server_default=text("'ready'")
     )

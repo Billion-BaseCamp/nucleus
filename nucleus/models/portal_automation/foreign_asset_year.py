@@ -3,6 +3,9 @@
 A later download of the same year replaces this row and the S3 object.
 The dashboard reads these rows. It does not scan portal job history.
 
+The same header also stores parse identity from the PDF. Parsed TSN rows
+hang off ``client_foreign_asset_rows``.
+
 Generate the table with Alembic autogenerate. Do not hand-write the migration.
 """
 
@@ -51,6 +54,13 @@ class ClientForeignAssetYear(Base):
         nullable=True,
     )
     fetched_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    pan: Mapped[Optional[str]] = mapped_column(String(10), nullable=True)
+    assessee_name: Mapped[Optional[str]] = mapped_column(String(125), nullable=True)
+    # pending | ready | failed | no_data
+    parse_status: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    parsed_at: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
     created_at: Mapped[datetime] = mapped_column(

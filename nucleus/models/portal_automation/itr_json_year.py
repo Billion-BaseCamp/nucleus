@@ -66,6 +66,11 @@ class ClientItrJsonYear(Base):
     fetched_at: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+    # pending | ready | failed | no_data
+    parse_status: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    parsed_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

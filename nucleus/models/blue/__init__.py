@@ -30,10 +30,14 @@ from nucleus.models.blue.constants import (
     BLUE_SUBSCRIPTION_STATUSES,
     BLUE_EMAIL_STATUSES,
     BLUE_EXTRACTION_STATUSES,
+    BLUE_FA_ACCOUNT_STATUSES,
+    BLUE_FA_ISSUE_CODES,
+    BLUE_FA_NAME_STATUSES,
     BLUE_MATCH_STATUSES,
     BLUE_REVIEW_READINESS,
 )
 from nucleus.models.blue.challan import BlueChallan
+from nucleus.models.blue.foreign_assets import BlueFaAccount, BlueFaPersonYear
 from nucleus.models.blue.intake import BlueIntakeDocument, BlueIntakeMessage
 from nucleus.models.blue.extraction import BlueExtractedField, BlueExtraction
 from nucleus.models.blue.review import BlueQuarterReview
@@ -66,6 +70,9 @@ __all__ = [
     "BLUE_SUBSCRIPTION_STATUSES",
     "BLUE_EMAIL_STATUSES",
     "BLUE_EXTRACTION_STATUSES",
+    "BLUE_FA_ACCOUNT_STATUSES",
+    "BLUE_FA_ISSUE_CODES",
+    "BLUE_FA_NAME_STATUSES",
     "BLUE_MATCH_STATUSES",
     "BLUE_REVIEW_READINESS",
     "BlueApproval",
@@ -77,6 +84,8 @@ __all__ = [
     "BlueDraftRequest",
     "BLUE_DRAFT_REQUEST_RESULTS",
     "BlueEvent",
+    "BlueFaAccount",
+    "BlueFaPersonYear",
     "BlueGraphSubscription",
     "BlueJob",
     "BlueExtractedField",

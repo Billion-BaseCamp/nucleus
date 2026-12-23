@@ -71,6 +71,28 @@ BLUE_JOB_TYPES = (
     "audit_mailbox",
     "stuck_mail",
     "archive_jobs",
+    "fa_build_list",
+    "fa_residency_sync",
 )
 BLUE_JOB_STATUSES = ("pending", "running", "done", "dead", "archived")
+
+# Foreign assets (blue_fa_*). Schedule FA tables 1–10 = A1, A2, A3, A4, B, C, D, E, F, G in ITR order.
+# scheduled: on the season list, first mail not sent. waiting: asked, no statement. to_review: figures read.
+# needs_figures: no statement exists (e.g. unlisted ESOPs), RM enters figures. manual: RM entered them.
+# closed_prior: closed before the calendar year. not_reportable: RM removed it from this year's return.
+BLUE_FA_ACCOUNT_STATUSES = (
+    "scheduled",
+    "waiting",
+    "issue",
+    "to_review",
+    "approved",
+    "needs_figures",
+    "manual",
+    "closed_prior",
+    "not_reportable",
+)
+# proposed: BLUE cleaned last year's filed name and the RM hasn't confirmed it. new: not on last year's return.
+BLUE_FA_NAME_STATUSES = ("proposed", "confirmed", "new")
+# partial: statement doesn't cover the year. year: wrong year. person: another holder's statement.
+BLUE_FA_ISSUE_CODES = ("partial", "year", "password", "person", "no_figures")
 BLUE_SUBSCRIPTION_STATUSES = ("active", "expired", "failed")

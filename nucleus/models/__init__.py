@@ -184,6 +184,8 @@ from nucleus.models.blue import (
     BlueEvent,
     BlueExtractedField,
     BlueExtraction,
+    BlueFaAccount,
+    BlueFaPersonYear,
     BlueGraphSubscription,
     BlueIntakeDocument,
     BlueIntakeMessage,

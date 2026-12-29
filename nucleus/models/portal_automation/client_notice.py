@@ -5,6 +5,9 @@ One row per (client, source). A successful e-Proceedings run replaces only the
 ``outstanding_demand``. A failed run updates the last-attempt columns and
 leaves ``notices`` as they were.
 
+``emailed_once_dins`` is the DINs of once-only sections already emailed for
+this client. Today that is 139(9). Harvest upserts must not replace that list.
+
 Generate the table with Alembic autogenerate. Do not hand-write the migration.
 """
 
@@ -53,6 +56,9 @@ class ClientNotice(Base):
     )
     action_required_count: Mapped[int] = mapped_column(
         Integer, nullable=False, default=0, server_default="0"
+    )
+    emailed_once_dins: Mapped[list[str]] = mapped_column(
+        JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
     )
     fetched_at: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True
